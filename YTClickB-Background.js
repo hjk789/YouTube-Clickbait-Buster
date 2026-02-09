@@ -3,8 +3,12 @@ isChrome = typeof browser == "undefined"
 if (isChrome)
     browser = chrome
 
-browser.runtime.onMessage.addListener(async (msg) =>
+browser.runtime.onMessage.addListener((msg, sender, sendResponse) =>
 {
     if (msg.from == 'YCB-Content')
-        return (await fetch(msg.url, (msg.data ? { method: "POST", body: msg.data } : {}) )).text()
+    {
+        fetch(msg.url, (msg.data ? { method: "POST", body: msg.data } : {}) ).then(response => response.text()).then(text => sendResponse(text))
+
+        return true
+    }
 })
