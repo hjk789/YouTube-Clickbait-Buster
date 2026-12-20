@@ -1,12 +1,12 @@
 {
   "manifest_version": 3,
   "name": "YouTube Clickbait-Buster",
-  "version": "3.0.6",
-  "description": "Check whether it's worth watching a video before watching. Peek content, description, comments, full-size thumbnail and full titles.",
+  "version": "4.0.0",
+  "description": "Check whether it's worth watching a video before watching. Peek content, description, summaries, comments, thumbnail and full title.",
 
   "icons": { "128": "icon.png" },
 
-  "permissions": ["storage"],
+  "permissions": ["storage", "declarativeNetRequest"],
 
   "content_scripts":
   [{
@@ -22,12 +22,12 @@
 
   "host_permissions": ["https://www.youtube.com/*", "https://m.youtube.com/*", "<all_urls>"],
 
-  "web_accessible_resources": 
+  "web_accessible_resources":
   [{
-      "resources": ["/donation.html"],      
+      "resources": ["/donation.html"],
       "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"]
-  }],  
-  
+  }],
+
   "options_ui": { "page": "options-page.html" },
 
   "action":
@@ -37,7 +37,7 @@
     "default_popup": "popup.html"
   },
 
-  "browser_specific_settings": 
+  "browser_specific_settings":
   {
     "gecko": { "id": "{6e4d5b97-0359-431d-8cc2-109701ae89af}" }
   }

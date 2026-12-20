@@ -1,6 +1,6 @@
 <p align="center"><img src="https://raw.githubusercontent.com/hjk789/Userscripts/master/YouTube-Clickbait-Buster/WebExtension/icon.png"></p>
 <h1 align="center">YouTube Clickbait-Buster</h1>
-<p align="center">Check whether it's worth watching a video before actually clicking on it, by peeking it's visual or verbal content, description, comments, viewing the thumbnail in full-size and displaying the full title. Works on both YouTube's desktop and mobile layouts, and is compatible with dark theme. </p>
+<p align="center">Check whether it's worth watching a video before actually clicking on it, by peeking its frames, transcript, description, synopsis, summary, comments, channel, viewing the thumbnail in full-size and displaying the full title. Works on both YouTube's desktop and mobile layouts, and is compatible with dark theme. </p>
 <p align="center">
     <span align="center"><a href="https://addons.mozilla.org/addon/youtube-clickbait-buster/?utm_source=github"><img src="https://i.imgur.com/K0ExDd5.png"></a></span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span align="center"><a href="https://chrome.google.com/webstore/detail/youtube-clickbait-buster/iajoojjhhcjojdealgfdeehagopjaogm"><img src="https://i.imgur.com/t2z2r5G.png"></a></span><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span align="center"><a href="https://microsoftedge.microsoft.com/addons/detail/youtube-clickbaitbuster/hdiodhgibbclegbbbkcbggcchmmhhaei"><img src="https://i.imgur.com/XGvzNgI.png"></a></span><br><br><span align="center"><a href="https://github.com/hjk789/NXEnhanced/wiki/Donation-methods" align="center"><img src="https://i.imgur.com/RUqBPXG.png"></a></span>
 </p>
@@ -15,17 +15,17 @@ To do that, you just need to click on the recommended video's menu (the three do
 
 <img src="https://i.imgur.com/NMcrjiA.png" width="400" alt="menu desktop">  <img src="https://i.imgur.com/RoaEhQ0.png" width="300" alt="menu mobile">
 
-### Peek video content
+### Peek frames
 
-When you peek the video content, the script shows you the video's storyboard, which is a series of snapshots from the video in different moments from the beginning to the end.
+When you peek the frames, the script shows you the video's storyboard, which is a series of snapshots from the video in different moments from the beginning to the end.
 
 ![storyboard](https://i.imgur.com/ejBtNzY.png)
 
 You can click the timestamps to open the video directly in the part you are interested in. Also, if you don't like scrolling too much, you can change in the script the number of columns to your preference, so you can view more frames at once. Just note that it's limited by your device's screen size.
 
-### Peek audio transcription
+### Peek transcript
 
-While the "Peek video content" feature enables you to check the *visual* content of the video, the "Peek audio transcription" feature enables you to check the *verbal* content. This is most useful for videos that are just someone talking about something, or videos that you don't know exactly what it is about and you just need to peek the first few spoken sentences where the presenter explains it.
+While the "Peek frames" feature enables you to check the *visual* content of the video, the "Peek transcript" feature enables you to check the *verbal* content. This is most useful for videos that are just someone talking about something, or videos that you don't know exactly what it is about and you just need to peek the first few spoken sentences where the presenter explains it.
 
 <img src="https://i.imgur.com/hjOWDMI.png" width="550" alt="transcript">  <img src="https://i.imgur.com/dex9PPF.png" width="250" alt="transcript mobile">
 
@@ -36,6 +36,14 @@ You can click the timestamps to open the video directly in the part you are inte
 Some videos add a summary of the video content in the description, and others elaborate a little more on what the video is about, which is an alternative for confirming the video's subject.
 
 ![transcript](https://i.imgur.com/5mQnZrA.png)
+
+### Peek synopsis
+
+YouTube now provides a short content synopsis for some videos, being a "spoiler-free" way to know what the video is about. Keep in mind though that many videos don't provide a synopsis, so in these cases you'd have to use the other methods.
+
+### Peek summary
+
+Get a short summary of the video's entire content in a few paragraphs. This is the same as clicking the AI button below the video and clicking the "Summarize the video" button, but without requiring to open the video. This feature is only available if you're signed in (this is a YouTube's limitation).
 
 ### Peek comments
 
@@ -65,7 +73,7 @@ Additionally, the script also makes all titles be displayed in full, without any
 
 ![full title desktop](https://i.imgur.com/tnXpdqS.png) ![full title mobile](https://i.imgur.com/XxWWiPq.png)
 
-This userscript was tested and works in Kiwi Browser with Tampermonkey on Android, and in Firefox on PC. Other browsers that support installing script-managers will likely also work, although not tested.
+This extension was tested in Kiwi Browser with Tampermonkey on Android, and in Chrome and Firefox on PC. Other browsers that support installing script-managers will likely also work, although not tested.
 
 ## License
 
