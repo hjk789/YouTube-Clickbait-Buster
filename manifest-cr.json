@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "YouTube Clickbait-Buster",
-  "version": "4.0.0",
+  "version": "4.3.1",
   "description": "Check whether it's worth watching a video before watching. Peek content, description, summaries, comments, thumbnail and full title.",
 
   "icons": { "128": "icon.png" },
@@ -35,10 +35,5 @@
     "default_title": "YouTube Clickbait-Buster",
     "default_icon": "icon.png",
     "default_popup": "popup.html"
-  },
-
-  "browser_specific_settings":
-  {
-    "gecko": { "id": "{6e4d5b97-0359-431d-8cc2-109701ae89af}" }
   }
 }

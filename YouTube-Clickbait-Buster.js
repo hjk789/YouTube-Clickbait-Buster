@@ -28,8 +28,9 @@ let isMenuReady = false, hasSpace
 let response, lastVideoUrl, isVideoPage
 let isCtrlHeld = false
 let commentsVisitorData, commentsVideoId
-const MAX_AUTO_LOADED_REPLIES = 30
+const MAX_AUTO_LOADED_REPLIES = 8                                            // The default of the "Replies to auto-load per comment" setting.
 const aiSummaryCache = new Map()                                              // Full AI summaries already generated, by video URL. Each request makes YouTube generate a new answer, so they're not repeated.
+
 
 
 /* Add some internal functions to the code */
@@ -668,6 +669,9 @@ extendFunctions()
             style.innerHTML += "#title.ytd-channel-video-player-renderer { max-height: initial !important; }"
         }
 
+        if (YCBsettings.dimmWatchedVideos && /youtu(be\.com|\.be)/.test(location.hostname))
+            style.innerHTML += ":visited, :visited h3, :visited #video-title { &[href*='youtube.com'], &[href*='youtu.be'] { color: #aaa !important; } }"                // Dim the title of the watched videos.
+
     }
 
     const videosSelector = isMobile ? "ytm-rich-item-renderer, ytm-video-with-context-renderer, ytm-compact-video-renderer, ytm-compact-playlist-renderer, ytm-compact-show-renderer, ytm-playlist-video-renderer"
@@ -869,10 +873,14 @@ function createStoryboardImg(num, storyboardContainer, urlSplit, param, mode, vi
     const img = chunkContainer.createElement("img",                             // storyboard chunk with 60 frames, and L2 is the one with 25 frames. M0 is the first chunk, M1 the second, and so on.
     {
         src: base+param,
-        style: "vertical-align: top; max-width: "+ (isMobile ? "100vw;" : "97.6vw;"),
+        style: "vertical-align: top; max-width: "+ (isMobile ? "100vw;" : "97.6vw;") + (YCBsettings.fullHeightStoryboard ? " height: 100vh;" : ""),
         onload: function()
         {
             const firstImg = storyboardContainer.firstChild.lastChild
+
+            if (YCBsettings.fullHeightStoryboard && this.naturalHeight < firstImg.naturalHeight)               // The last chunk usually has fewer frames, so it's smaller than the others. Instead of stretching it to the full height,
+                this.style.height = "calc(100vh * "+ this.naturalHeight / firstImg.naturalHeight +")"          // it's scaled like the other chunks (the first one is 100vh), so its frames are the same size.
+
             const framesWidth = firstImg.naturalWidth / 5
             const framesHeight = firstImg.naturalHeight / 5
 
@@ -1671,7 +1679,10 @@ function takeNewReplies(container, replies)                                 // S
 
 function loadMoreReplies(container, pageName, apiKey, token)
 {
-    if ((container.ycbRepliesCount || 0) < MAX_AUTO_LOADED_REPLIES)                 // The replies are loaded page by page until the page which has the 30th reply. After that, the thread continues on YouTube itself,
+    const setting = parseInt(YCBsettings.maxAutoLoadedReplies)
+    const limit = setting >= 1 ? setting : MAX_AUTO_LOADED_REPLIES                  // The setting, or the default if it isn't set or isn't a valid number.
+
+    if ((container.ycbRepliesCount || 0) < limit)                                   // The replies are loaded page by page until the page which has the reply number "limit". After that, the thread continues on YouTube itself,
         loadCommentsOrReplies(container, pageName, apiKey, token, true)             // through a link to the last reply that was loaded.
     else if (commentsVideoId && container.ycbLastReplyId)
         container.createElement("a",

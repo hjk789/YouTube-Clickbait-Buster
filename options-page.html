@@ -13,11 +13,15 @@
     </head>
     <body>
         <table>
-            <tr title="The ''Peek video content'' feature uses the video's storyboard provided by YouTube. This storyboard is divided in chunks of frames. Set this to the number of chunks per row you would like. Note that the size and the number of chunks per row is limited by your device's screen dimensions.">
+            <tr title="The &quot;Peek frames&quot; feature uses the video's storyboard provided by YouTube. This storyboard is divided in chunks of frames. Set this to the number of chunks per row you would like. Note that the size and the number of chunks per row is limited by your device's screen dimensions.">
                 <td style="padding-right: 20px;">Number of storyboard chunks per row</td>
                 <td><input id="numberChunkColumns" type="number" min="1" max="9" style="width: 35px;"></td>
             </tr>
-            <tr title="The two letters language-country code of the language you want the transcriptions to always be in. Examples: for US English, en-US, for Spain's Spanish, es-ES, and so on. If there's no subtitles in the specified language, another language (if any) will be selected and then translated to the specified language. If left blank, the language most likely to be the original is selected.">
+            <tr title="Whether the images from the &quot;Peek frames&quot; should be as tall as the viewport, instead of their default size. This is useful if you don't have any zoom-in extension in your browser. When enabled, the option above is ignored.">
+                <td>Expanded chunk image size</td>
+                <td><input id="fullHeightStoryboard" type="checkbox"></td>
+            </tr>
+            <tr title="The two letters language-country code of the language you want the transcripts to always be in. Examples: for US English, en-US, for Spain's Spanish, es-ES, and so on. If there's no subtitles in the specified language, another language (if any) will be selected and then translated to the specified language. If left blank, the language most likely to be the original is selected.">
                 <td>Preferred transcript language</td>
                 <td><input id="preferredTranscriptLanguage" maxlength="5" size="3"></td>
             </tr>
@@ -25,9 +29,17 @@
                 <td>Sort by top comments by default</td>
                 <td><input id="sortByTopComments" type="checkbox"></td>
             </tr>
-            <tr style="border-bottom: 0;" title="Whether the videos' title should be forced to be displayed in full, without any trimmings. In case you are using any other userscript or extension that changes YouTube's layout, disable this if you see anything wrong in the layout, such as titles overlapping.">
+            <tr title='How many replies of a comment are loaded automatically when its replies are shown. They are loaded page by page, until the page that contains this number of replies, so it usually includes more than the specified number (the size of the pages is decided by YouTube). If the comment has more replies to be loaded, a "Continue this thread" link is added. Refresh the page after changing this.'>
+                <td>Replies to auto-load per comment</td>
+                <td><input id="maxAutoLoadedReplies" type="number" min="1" placeholder="9" style="width: 50px;"></td>
+            </tr>
+            <tr title="Whether the videos' title should be forced to be displayed in full, without any trimmings. In case you are using any other userscript or extension that changes YouTube's layout, disable this if you see anything wrong in the layout, such as titles overlapping.">
                 <td>Display full titles</td>
                 <td><input id="fullTitles" type="checkbox"></td>
+            </tr>
+            <tr style="border-bottom: 0;" title="Whether the title of the videos you have already watched should be displayed dimmed, to tell them apart from the ones you haven't. It's dependant on your browser's history, so if the history is disabled, it won't work. Refresh the page after changing this.">
+                <td>Dim watched videos</td>
+                <td><input id="dimmWatchedVideos" type="checkbox"></td>
             </tr>
         </table>
 

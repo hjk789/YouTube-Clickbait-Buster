@@ -13,7 +13,7 @@ for (let i=0; i < collapsables.length; i++)
             elem.className = ""
 
             if (!document.querySelectorAll(".expanded").length)
-                document.documentElement.style.height = "280px"
+                document.documentElement.style.height = "370px"
             else if (document.documentElement.style.height == "480px")
                 document.documentElement.style.height = "360px"
         }
